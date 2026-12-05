@@ -1,0 +1,9 @@
+# Unix line endings everywhere: StyLua checks for them, and the hooks compare file text.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.rbxm binary
+*.rbxl binary
+*.mp4 binary
+*.ogg binary
+*.mp3 binary

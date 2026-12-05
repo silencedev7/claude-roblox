@@ -1,0 +1,29 @@
+# Outputs of the build, made again by the tools.
+sourcemap.json
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+globalTypes.d.luau
+# Each person's own, and secrets.
+.claude/settings.local.json
+.env
+# Recorded by the Studio hooks.
+.claude/studio-windows.json
+.claude/test-places.json
+__pycache__/
+# Skill routing state, per session.
+.claude/skill-state.json
+# Reference clips stay out of git; their key frames are saved as stills next to them.
+references/**/*.mp4
+references/**/*.mov
+references/**/*.webm
+references/**/*.mkv
+references/**/*.avi
+references/**/*.m4v
+# The owner's gameplay recordings of this game stay out of git too; each is listed in recordings/INDEX.md.
+recordings/**/*.mp4
+recordings/**/*.mov
+recordings/**/*.webm
+recordings/**/*.mkv
+recordings/**/*.avi
+recordings/**/*.m4v

@@ -1,0 +1,147 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Roblox_Studio",
+      "Bash(powershell -File tools/rebuild.ps1 *)",
+      "PowerShell(powershell -File tools/rebuild.ps1 *)",
+      "Bash(powershell -File tools/studio.ps1 *)",
+      "PowerShell(powershell -File tools/studio.ps1 *)",
+      "Bash(lune run *)",
+      "PowerShell(lune run *)",
+      "Bash(selene *)",
+      "PowerShell(selene *)",
+      "Bash(stylua *)",
+      "PowerShell(stylua *)",
+      "Bash(rojo build *)",
+      "PowerShell(rojo build *)",
+      "Bash(rojo sourcemap *)",
+      "PowerShell(rojo sourcemap *)",
+      "Bash(luau-lsp analyze *)",
+      "PowerShell(luau-lsp analyze *)",
+      "Bash(rokit install)",
+      "PowerShell(rokit install)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Agent",
+      "Workflow"
+    ]
+  },
+  "env": {
+    "HYPERFRAMES_STANDALONE_CLI_VERSION": "0.9.104"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/modes-on.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-router.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-router.js\" --mark",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|mcp__Roblox_Studio__.*|mcp__blender__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-router.js\" --guard",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/heredoc-check.luau"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__Roblox_Studio__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/studio-check.luau guard"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/luau-check.luau"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__Roblox_Studio__list_roblox_studios",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/studio-check.luau list"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/studio-cleanup.luau record"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/studio-cleanup.luau clean"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lune run .claude/hooks/studio-cleanup.luau clean"
+          }
+        ]
+      }
+    ]
+  }
+}
