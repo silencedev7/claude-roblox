@@ -135,7 +135,7 @@ The folders follow a game's life: create, design, build, test, release, promote,
 |---|---|---|
 | `roblox-audio` | Playback, spatial sound, mixing | TabooHarmony/roblox-brain @ 35a0503, MIT |
 | `sfx-library` | Sounds picked by listening: a shared sound library in `sound-library/` here, not in git (Kenney's CC0 packs from OpenGameArt, 2,210 CC0 sounds by role from isaiahagi/roblox-ai, packs the owner adds), ranked with `earshot`, an audition page of trimmed and levelled candidates the owner plays, then only the picks uploaded through the Studio MCP. `scripts/library.py` and `scripts/audition.py`, each with `--test` | Own |
-| `roblox-sfx` | Finds and proves sounds from the Creator Store by id. The fallback after `sfx-library`: its picks are blind | SyphoDev-yt/roblox-ai-skills @ 5aad881, no licence file seen. A note at the top says it is the fallback here and which of its claims are out of date |
+| `roblox-sfx` | Finds and proves sounds from the Creator Store by id. The fallback after `sfx-library`: its picks are blind | SyphoDev-yt/roblox-ai-skills @ 5aad881, SyphoDev free licence (`LICENSE.txt`): free to use, change and share, never sell; credit <https://www.youtube.com/@SyphoDev> when sharing. A note at the top says it is the fallback here and which of its claims are out of date |
 | `earshot` | Makes and listens to sounds | Leonxlnx/earshot @ 7a7f7c5, MIT |
 
 ### monetization
