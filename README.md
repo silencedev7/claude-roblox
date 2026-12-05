@@ -1,8 +1,42 @@
 # Claude Roblox setup
 
-The master copy of every skill used to build Roblox games with Claude. Change skills here, then update the games.
+## Installation
 
-To start a game, run this in this folder: `node setup-game.js new <game folder> "<Game Name>"`. Then open Claude Code in the game folder. After you change a skill here, update a game with `node setup-game.js update <game folder>`. The shared sound files are not included: get them with `python audio/sfx-library/scripts/library.py fetch`.
+You need Windows: the tools that build and open test places are PowerShell scripts.
+
+1. Install these:
+   - [Claude Code](https://claude.com/claude-code)
+   - [Git](https://git-scm.com) and [Node.js](https://nodejs.org) (the LTS version)
+   - [Python 3](https://www.python.org) (sound library and image tools)
+   - [Roblox Studio](https://create.roblox.com)
+   - [Rokit](https://github.com/rojo-rbx/rokit) (it installs Rojo, Selene, StyLua, Luau LSP and Lune for each game)
+2. Download this setup (accept the GitHub invite first):
+   ```
+   git clone https://github.com/silencedev7/claude-roblox.git
+   cd claude-roblox
+   ```
+3. Download the shared sound files (about 150 MB, kept out of git). They go in `sound-library/` here:
+   ```
+   python audio/sfx-library/scripts/library.py fetch
+   ```
+4. Turn on Roblox Studio's MCP server in the Assistant settings and connect it to Claude Code: <https://create.roblox.com/docs/studio/mcp>.
+5. Make a game. Run this in the setup folder, with your own folder and name:
+   ```
+   node setup-game.js new "C:\Games\My Game" "My Game"
+   cd "C:\Games\My Game"
+   git init
+   rokit install
+   rojo plugin install
+   ```
+6. Open Claude Code in the game folder (`claude`) and say "set up this game". The `new-game-setup` skill asks you about the idea, the name and the Roblox setup, and writes `GAME.md`.
+
+Optional, for some skills:
+- 3D models and character animations: [Blender](https://www.blender.org) and [uv](https://docs.astral.sh/uv/). Each game's `.mcp.json` starts the Blender connection with `uvx`. See `modelling/roblox-blender-export/SKILL.md`.
+- Picking sounds by listening: `earshot`. See `audio/earshot/SKILL.md`.
+
+To get updates: run `git pull` in the setup folder, then `node setup-game.js update <game folder>` for each game, and commit in the game.
+
+The master copy of every skill used to build Roblox games with Claude. Change skills here, then update the games.
 
 The folders follow a game's life: create, design, build, test, release, promote, run.
 
