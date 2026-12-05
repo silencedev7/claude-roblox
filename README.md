@@ -20,7 +20,7 @@ You need Windows: the tools that build and open test places are PowerShell scrip
    python audio/sfx-library/scripts/library.py fetch
    ```
 4. Turn on Roblox Studio's MCP server in the Assistant settings and connect it to Claude Code: <https://create.roblox.com/docs/studio/mcp>.
-5. Make a game. Run this in the setup folder, with your own folder and name:
+5. Make a game. Open a terminal in the setup folder and run these commands one at a time, in this order, using your own folder and game name. Wait for each one to finish before you type the next. `rokit install` may ask you to trust each tool: answer yes. If a command shows an error, stop there and fix it first.
    ```
    node setup-game.js new "C:\Games\My Game" "My Game"
    cd "C:\Games\My Game"
