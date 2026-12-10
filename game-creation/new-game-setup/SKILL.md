@@ -54,5 +54,5 @@ Give these as exact steps, one line each:
 ## Rules after setup
 
 - Before any task, check the Open items. If an open item blocks the task, ask about it first. No style decided means no visual work. No owner recorded means no uploads.
-- When a feature is finished, update the Systems section of `GAME.md` in the same commit.
-- Keep `GAME.md` under about 120 lines. Detail goes in `plan/`, not here.
+- When a feature is finished, update its one line in the Systems section of `GAME.md` in the same commit, and write the detail (decisions, dates, numbers, file paths) in `plan/systems/<system>.md`.
+- Keep `GAME.md` under about 150 lines: it is loaded into every session. Detail goes in `plan/systems/`, never here.
